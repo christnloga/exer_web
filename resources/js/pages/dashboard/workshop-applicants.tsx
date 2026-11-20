@@ -15,6 +15,7 @@ import {
     Mail,
     MessageCircle,
     Phone,
+    Search,
     SlidersHorizontal,
     Sparkles,
     Star,
@@ -28,6 +29,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
     Select,
     SelectContent,
@@ -425,6 +427,7 @@ export default function WorkshopApplicants() {
     const { data: applicants = [], isLoading } = useWorkshopApplicants();
     const [selectedApplicant, setSelectedApplicant] =
         useState<WorkshopApplicant | null>(null);
+    const [searchQuery, setSearchQuery] = useState<string>('');
     const [statusFilter, setStatusFilter] = useState<
         'all' | WorkshopApplicant['status']
     >('all');
@@ -482,6 +485,13 @@ export default function WorkshopApplicants() {
                     languageFilter === 'all' ||
                     applicant.language === languageFilter;
 
+                const query = searchQuery.trim().toLowerCase();
+                const matchesSearch =
+                    !query ||
+                    applicant.full_name?.toLowerCase().includes(query) ||
+                    applicant.email?.toLowerCase().includes(query) ||
+                    applicant.phone?.toLowerCase().includes(query);
+
                 return (
                     matchesWorkshop &&
                     matchesFieldOfStudy &&
@@ -491,11 +501,13 @@ export default function WorkshopApplicants() {
                     matchesProject &&
                     matchesReferral &&
                     matchesGender &&
-                    matchesLanguage
+                    matchesLanguage &&
+                    matchesSearch
                 );
             }),
         [
             applicants,
+            searchQuery,
             workshopFilter,
             fieldOfStudyFilter,
             experienceFilter,
@@ -709,6 +721,7 @@ export default function WorkshopApplicants() {
     ]);
 
     const hasActiveFilters =
+        searchQuery.trim() !== '' ||
         workshopFilter !== 'all' ||
         fieldOfStudyFilter !== 'all' ||
         experienceFilter !== 'all' ||
@@ -720,6 +733,7 @@ export default function WorkshopApplicants() {
         languageFilter !== 'all';
 
     const resetFilters = () => {
+        setSearchQuery('');
         setWorkshopFilter('all');
         setFieldOfStudyFilter('all');
         setExperienceFilter('all');
@@ -791,6 +805,46 @@ export default function WorkshopApplicants() {
 
                 <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="min-w-0 space-y-4">
+                        <div className="flex flex-col gap-3 rounded-xl border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="relative flex-1">
+                                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                                <Input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Search applicants by name, email, or phone number..."
+                                    className="pl-9 pr-9"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearchQuery('')}
+                                        className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground"
+                                        title="Clear search"
+                                    >
+                                        <X className="size-4" />
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="flex items-center justify-between gap-3 sm:justify-end">
+                                {hasActiveFilters && (
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={resetFilters}
+                                        className="h-9 px-2.5 text-xs"
+                                    >
+                                        <X className="mr-1 size-3.5" />
+                                        Reset filters
+                                    </Button>
+                                )}
+                                <div className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+                                    Showing {filteredApplicants.length} of {applicants.length}
+                                </div>
+                            </div>
+                        </div>
+
                         {/* <div className="flex flex-col gap-3 border-b pb-4">
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <div className="flex flex-wrap items-center gap-3">
