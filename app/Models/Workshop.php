@@ -60,6 +60,14 @@ class Workshop extends Model
     }
 
     /**
+     * All feedback submitted for this workshop.
+     */
+    public function feedbacks(): HasMany
+    {
+        return $this->hasMany(WorkshopFeedback::class);
+    }
+
+    /**
      * Scope a query to only include published workshops.
      */
     public function scopePublished($query)

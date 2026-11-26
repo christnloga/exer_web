@@ -33,6 +33,9 @@ Route::group([
     Route::get('/workshops/{workshop:slug}/apply', [WorkshopController::class, 'create'])->name('workshop.apply');
     Route::post('/workshops/{workshop:slug}/apply', [WorkshopController::class, 'store'])->name('workshop.apply.store');
     Route::get('/workshops/{workshop:slug}/apply/success', [WorkshopController::class, 'success'])->name('workshop.apply.success');
+    Route::get('/workshops/{workshop:slug}/feedback', [WorkshopController::class, 'feedback'])->name('workshop.feedback');
+    Route::post('/workshops/{workshop:slug}/feedback', [WorkshopController::class, 'storeFeedback'])->name('workshop.feedback.store');
+    Route::get('/workshops/{workshop:slug}/feedback/success', [WorkshopController::class, 'feedbackSuccess'])->name('workshop.feedback.success');
     Route::inertia('/contact', 'Contact')->name('page.contact');
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 

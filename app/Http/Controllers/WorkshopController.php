@@ -97,4 +97,36 @@ class WorkshopController extends Controller
             'workshop' => $workshop,
         ]);
     }
+
+    /**
+     * Display the end-of-workshop feedback form.
+     */
+    public function feedback(string $locale, Workshop $workshop): Response
+    {
+        return Inertia::render('workshops/Feedback', [
+            'workshop' => $workshop,
+        ]);
+    }
+
+    /**
+     * Store end-of-workshop feedback.
+     */
+    public function storeFeedback(string $locale, Workshop $workshop, \App\Http\Requests\StoreWorkshopFeedbackRequest $request): RedirectResponse
+    {
+        $workshop->feedbacks()->create($request->validated());
+
+        return redirect()
+            ->route('workshop.feedback.success', ['locale' => $locale, 'workshop' => $workshop])
+            ->with('success', 'Thank you for your valuable feedback!');
+    }
+
+    /**
+     * Display the feedback submission success screen.
+     */
+    public function feedbackSuccess(string $locale, Workshop $workshop): Response
+    {
+        return Inertia::render('workshops/FeedbackSuccess', [
+            'workshop' => $workshop,
+        ]);
+    }
 }
