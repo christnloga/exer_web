@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ArrowRight,
+    Award,
     CalendarDays,
     CheckCircle2,
     Clock,
@@ -13,9 +14,17 @@ import {
 import React from 'react';
 import RevealElement from '@/components/RevealElement';
 import MainLayout from '@/layouts/MainLayout';
+import { countryFlagUrl, findCountry } from '@/lib/countries';
 import { home } from '@/routes';
-import { apply as workshopApply, show as workshopShow } from '@/routes/workshop';
+import { apply as workshopApply } from '@/routes/workshop';
 import type { Workshop } from '@/types';
+
+type PublicParticipant = {
+    id: string;
+    full_name: string;
+    country: string | null;
+    certificate_status: 'pending' | 'delivered';
+};
 
 const Show = () => {
     const { props } = usePage();
@@ -23,6 +32,10 @@ const Show = () => {
     const workshop = (props as any).workshop as Workshop;
     const registrationOpen = (props as any).registrationOpen as boolean;
     const remainingPlaces = (props as any).remainingPlaces as number | null;
+    const participants = ((props as any).participants ?? []) as PublicParticipant[];
+    const certifiedParticipants = participants.filter(
+        (participant) => participant.certificate_status === 'delivered',
+    );
 
     const features = [
         {
@@ -168,6 +181,139 @@ const Show = () => {
                         </div>
                     </div>
                 </RevealElement>
+
+                {participants.length > 0 && (
+                    <RevealElement delay={250}>
+                        <div className="mt-12 rounded-3xl border border-border bg-card p-6 sm:p-10">
+                            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
+                                        <Users className="h-5 w-5" />
+                                    </div>
+                                    <div>
+                                        <h2 className="text-xl font-bold text-foreground">
+                                            Registered Participants
+                                        </h2>
+                                        <p className="text-sm text-muted-foreground">
+                                            {participants.length}{' '}
+                                            participant
+                                            {participants.length === 1
+                                                ? ''
+                                                : 's'}{' '}
+                                            registered for this workshop
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                {participants.map((participant) => {
+                                    const country = participant.country
+                                        ? findCountry(participant.country)
+                                        : undefined;
+
+                                    return (
+                                        <div
+                                            key={participant.id}
+                                            className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-3"
+                                        >
+                                            <div className="min-w-0">
+                                                <p className="truncate text-sm font-semibold text-foreground">
+                                                    {participant.full_name}
+                                                </p>
+                                                {country && (
+                                                    <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                        <img
+                                                            src={countryFlagUrl(
+                                                                country.code,
+                                                            )}
+                                                            alt={country.name}
+                                                            className="h-3 w-4 rounded-xs object-cover"
+                                                        />
+                                                        <span className="truncate">
+                                                            {country.name}
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="mt-10 border-t border-border pt-8">
+                                <div className="mb-6 flex items-center gap-3">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-500">
+                                        <Award className="h-5 w-5" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-lg font-bold text-foreground">
+                                            Certificates Awarded
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground">
+                                            Participants who earned their
+                                            certificate for completing this
+                                            workshop
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {certifiedParticipants.length > 0 ? (
+                                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                        {certifiedParticipants.map(
+                                            (participant) => {
+                                                const country =
+                                                    participant.country
+                                                        ? findCountry(
+                                                              participant.country,
+                                                          )
+                                                        : undefined;
+
+                                                return (
+                                                    <div
+                                                        key={participant.id}
+                                                        className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3"
+                                                    >
+                                                        <div className="min-w-0">
+                                                            <p className="truncate text-sm font-semibold text-foreground">
+                                                                {
+                                                                    participant.full_name
+                                                                }
+                                                            </p>
+                                                            {country && (
+                                                                <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                                    <img
+                                                                        src={countryFlagUrl(
+                                                                            country.code,
+                                                                        )}
+                                                                        alt={
+                                                                            country.name
+                                                                        }
+                                                                        className="h-3 w-4 rounded-xs object-cover"
+                                                                    />
+                                                                    <span className="truncate">
+                                                                        {
+                                                                            country.name
+                                                                        }
+                                                                    </span>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                                                    </div>
+                                                );
+                                            },
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="rounded-xl border border-dashed border-border bg-background/40 px-4 py-6 text-center text-sm text-muted-foreground">
+                                        Certificates have not been delivered yet.
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </RevealElement>
+                )}
 
                 <RevealElement delay={300}>
                     <div className="mt-10 flex justify-center">

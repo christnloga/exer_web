@@ -26,10 +26,10 @@ export function useUpdateWorkshopApplicantStatus() {
     return useMutation({
         mutationFn: async ({
             id,
-            status,
+            certificate_status,
         }: {
             id: string;
-            status: WorkshopApplicant['status'];
+            certificate_status: WorkshopApplicant['certificate_status'];
         }) => {
             const route = updateApplicantStatus({ workshop_applicant: id });
             const response = await fetch(route.url, {
@@ -41,7 +41,7 @@ export function useUpdateWorkshopApplicantStatus() {
                             'meta[name="csrf-token"]',
                         ) as HTMLMetaElement)?.content || '',
                 },
-                body: JSON.stringify({ status }),
+                body: JSON.stringify({ certificate_status }),
             });
 
             if (!response.ok) {

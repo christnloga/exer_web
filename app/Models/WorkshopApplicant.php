@@ -42,7 +42,7 @@ class WorkshopApplicant extends Model
         'referral_source',
         'consent',
         // Workflow
-        'status', // e.g., 'pending', 'shortlisted', 'accepted', 'rejected'
+        'certificate_status', // e.g., 'pending', 'delivered'
     ];
 
     /**
@@ -62,8 +62,8 @@ class WorkshopApplicant extends Model
     protected static function booted(): void
     {
         static::creating(function (WorkshopApplicant $applicant) {
-            if (empty($applicant->status)) {
-                $applicant->status = 'pending';
+            if (empty($applicant->certificate_status)) {
+                $applicant->certificate_status = 'pending';
             }
         });
     }

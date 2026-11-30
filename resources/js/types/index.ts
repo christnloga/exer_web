@@ -132,7 +132,7 @@ export type WorkshopApplicant = {
         | 'professional_network'
         | 'other';
     consent: boolean;
-    status: 'pending' | 'shortlisted' | 'accepted' | 'rejected';
+    certificate_status: 'pending' | 'delivered';
     created_at: string;
     updated_at: string;
 };

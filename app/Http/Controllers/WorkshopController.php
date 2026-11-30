@@ -57,6 +57,10 @@ class WorkshopController extends Controller
             'workshop' => $workshop,
             'registrationOpen' => $workshop->isRegistrationOpen(),
             'remainingPlaces' => $workshop->remainingPlaces(),
+            'participants' => $workshop->applicants()
+                ->select(['id', 'full_name', 'country', 'certificate_status'])
+                ->orderBy('full_name')
+                ->get(),
         ]);
     }
 

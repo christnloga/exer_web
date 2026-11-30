@@ -65,16 +65,12 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const getStatusColor = (status: WorkshopApplicant['status']) => {
+const getStatusColor = (status: WorkshopApplicant['certificate_status']) => {
     switch (status) {
         case 'pending':
             return 'bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-white/5 dark:text-zinc-400 dark:border-white/10';
-        case 'shortlisted':
-            return 'bg-indigo-50 text-indigo-600 border-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/20';
-        case 'accepted':
+        case 'delivered':
             return 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20';
-        case 'rejected':
-            return 'bg-rose-50 text-rose-600 border-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20';
         default:
             return 'bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-white/5 dark:text-zinc-400 dark:border-white/10';
     }
@@ -429,7 +425,7 @@ export default function WorkshopApplicants() {
         useState<WorkshopApplicant | null>(null);
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [statusFilter, setStatusFilter] = useState<
-        'all' | WorkshopApplicant['status']
+        'all' | WorkshopApplicant['certificate_status']
     >('all');
     const [workshopFilter, setWorkshopFilter] = useState<string>('all');
     const [fieldOfStudyFilter, setFieldOfStudyFilter] = useState<string>('all');
@@ -525,22 +521,21 @@ export default function WorkshopApplicants() {
             scopedApplicants.filter(
                 (applicant) =>
                     statusFilter === 'all' ||
-                    applicant.status === statusFilter,
+                    applicant.certificate_status === statusFilter,
             ),
         [scopedApplicants, statusFilter],
     );
 
     const stats = useMemo(() => {
-        const count = (status: WorkshopApplicant['status']) =>
-            scopedApplicants.filter((applicant) => applicant.status === status)
-                .length;
+        const count = (status: WorkshopApplicant['certificate_status']) =>
+            scopedApplicants.filter(
+                (applicant) => applicant.certificate_status === status,
+            ).length;
 
         return {
             total: scopedApplicants.length,
             pending: count('pending'),
-            shortlisted: count('shortlisted'),
-            accepted: count('accepted'),
-            rejected: count('rejected'),
+            delivered: count('delivered'),
         };
     }, [scopedApplicants]);
 
@@ -548,13 +543,13 @@ export default function WorkshopApplicants() {
         const countWhere = (predicate: (a: WorkshopApplicant) => boolean) =>
             applicants.filter(predicate).length;
 
-        const statusOptions = (
-            ['pending', 'shortlisted', 'accepted', 'rejected'] as const
-        ).map((status) => ({
-            value: status,
-            label: status[0].toUpperCase() + status.slice(1),
-            count: countWhere((a) => a.status === status),
-        }));
+        const statusOptions = (['pending', 'delivered'] as const).map(
+            (status) => ({
+                value: status,
+                label: status[0].toUpperCase() + status.slice(1),
+                count: countWhere((a) => a.certificate_status === status),
+            }),
+        );
 
         const workshopOptions = workshops.map((workshop) => ({
             value: workshop.id,
@@ -745,7 +740,9 @@ export default function WorkshopApplicants() {
         setLanguageFilter('all');
     };
 
-    const handleStatusCardClick = (status: WorkshopApplicant['status']) => {
+    const handleStatusCardClick = (
+        status: WorkshopApplicant['certificate_status'],
+    ) => {
         setStatusFilter((prev) => (prev === status ? 'all' : status));
     };
 
@@ -1151,12 +1148,12 @@ export default function WorkshopApplicants() {
                                                                 className={cn(
                                                                     'text-[10px] tracking-wider uppercase',
                                                                     getStatusColor(
-                                                                        applicant.status,
+                                                                        applicant.certificate_status,
                                                                     ),
                                                                 )}
                                                             >
                                                                 {
-                                                                    applicant.status
+                                                                    applicant.certificate_status
                                                                 }
                                                             </Badge>
                                                         </td>
@@ -1207,9 +1204,11 @@ function ApplicantDetailSheet({
 
     if (!applicant) return null;
 
-    const handleStatusChange = (status: WorkshopApplicant['status']) => {
+    const handleStatusChange = (
+        certificate_status: WorkshopApplicant['certificate_status'],
+    ) => {
         updateStatus.mutate(
-            { id: applicant.id, status },
+            { id: applicant.id, certificate_status },
             {
                 onSuccess: () => onOpenChange(false),
             },
@@ -1259,10 +1258,12 @@ function ApplicantDetailSheet({
                                     variant="outline"
                                     className={cn(
                                         'text-[10px] tracking-widest uppercase',
-                                        getStatusColor(applicant.status),
+                                        getStatusColor(
+                                            applicant.certificate_status,
+                                        ),
                                     )}
                                 >
-                                    {applicant.status}
+                                    Certificate: {applicant.certificate_status}
                                 </Badge>
                                 {applicant.workshop && (
                                     <Badge
@@ -1468,34 +1469,24 @@ function ApplicantDetailSheet({
 
                 <SheetFooter className="border-t bg-muted/30 px-6 py-4 sm:justify-start">
                     <div className="flex w-full flex-wrap items-center gap-2">
-                        {applicant.status !== 'rejected' && (
-                            <Button
-                                variant="destructive"
-                                className="flex-1"
-                                onClick={() => handleStatusChange('rejected')}
-                                disabled={updateStatus.isPending}
-                            >
-                                Reject
-                            </Button>
-                        )}
-                        {applicant.status !== 'shortlisted' && (
+                        {applicant.certificate_status !== 'pending' && (
                             <Button
                                 variant="secondary"
                                 className="flex-1"
-                                onClick={() => handleStatusChange('shortlisted')}
+                                onClick={() => handleStatusChange('pending')}
                                 disabled={updateStatus.isPending}
                             >
-                                Shortlist
+                                Mark Certificate Pending
                             </Button>
                         )}
-                        {applicant.status !== 'accepted' && (
+                        {applicant.certificate_status !== 'delivered' && (
                             <Button
                                 variant="default"
                                 className="flex-1"
-                                onClick={() => handleStatusChange('accepted')}
+                                onClick={() => handleStatusChange('delivered')}
                                 disabled={updateStatus.isPending}
                             >
-                                Accept
+                                Mark Certificate Delivered
                             </Button>
                         )}
                         <Button

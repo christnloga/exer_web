@@ -22,16 +22,16 @@ class WorkshopApplicantController extends Controller
     }
 
     /**
-     * Update the status of the specified applicant.
+     * Update the certificate status of the specified applicant.
      */
     public function updateStatus(Request $request, WorkshopApplicant $workshopApplicant): JsonResponse
     {
         $validated = $request->validate([
-            'status' => 'required|in:pending,shortlisted,accepted,rejected',
+            'certificate_status' => 'required|in:delivered,pending',
         ]);
 
         $workshopApplicant->update([
-            'status' => $validated['status'],
+            'certificate_status' => $validated['certificate_status'],
         ]);
 
         return response()->json($workshopApplicant);
