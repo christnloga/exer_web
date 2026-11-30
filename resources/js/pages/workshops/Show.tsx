@@ -206,7 +206,7 @@ const Show = () => {
                                 </div>
                             </div>
 
-                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 {participants.map((participant) => {
                                     const country = participant.country
                                         ? findCountry(participant.country)
@@ -215,14 +215,21 @@ const Show = () => {
                                     return (
                                         <div
                                             key={participant.id}
-                                            className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-3"
+                                            className="flex items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-4 py-3"
                                         >
-                                            <div className="min-w-0">
+                                            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold uppercase text-primary ring-1 ring-primary/20">
+                                                {participant.full_name
+                                                    .split(' ')
+                                                    .slice(0, 2)
+                                                    .map((w: string) => w[0])
+                                                    .join('')}
+                                            </div>
+                                            <div className="min-w-0 flex-1">
                                                 <p className="truncate text-sm font-semibold text-foreground">
                                                     {participant.full_name}
                                                 </p>
                                                 {country && (
-                                                    <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                    <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                                                         <img
                                                             src={countryFlagUrl(
                                                                 country.code,
@@ -259,7 +266,7 @@ const Show = () => {
                                 </div>
 
                                 {certifiedParticipants.length > 0 ? (
-                                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                         {certifiedParticipants.map(
                                             (participant) => {
                                                 const country =
@@ -272,16 +279,23 @@ const Show = () => {
                                                 return (
                                                     <div
                                                         key={participant.id}
-                                                        className="flex items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3"
+                                                        className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3"
                                                     >
-                                                        <div className="min-w-0">
+                                                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-bold uppercase text-emerald-600 ring-1 ring-emerald-500/20">
+                                                            {participant.full_name
+                                                                .split(' ')
+                                                                .slice(0, 2)
+                                                                .map((w: string) => w[0])
+                                                                .join('')}
+                                                        </div>
+                                                        <div className="min-w-0 flex-1">
                                                             <p className="truncate text-sm font-semibold text-foreground">
                                                                 {
                                                                     participant.full_name
                                                                 }
                                                             </p>
                                                             {country && (
-                                                                <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                                                                <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                                                                     <img
                                                                         src={countryFlagUrl(
                                                                             country.code,
