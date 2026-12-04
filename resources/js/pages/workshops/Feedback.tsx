@@ -93,24 +93,51 @@ const UNDERSTANDING_OPTIONS = [
 ];
 
 const CAREER_OPTIONS = [
-    { value: 'yes_join_htca', label: 'Yes, I wish to join the HTCA' },
-    { value: 'yes_not_htca', label: "Yes, but I'm not interested in the HTCA" },
-    { value: 'yes_already_in_digital_health', label: 'Yes, I already am in digital health' },
+    {
+        value: 'yes_join_htca',
+        label: 'Yes, I wish to join the Health Tech Career Accelerator',
+    },
+    {
+        value: 'yes_not_htca',
+        label: "Yes, but I'm not interested in the Health Tech Career Accelerator",
+    },
+    {
+        value: 'yes_already_in_digital_health',
+        label: 'Yes, I already am in digital health',
+    },
     { value: 'no_not_interested', label: "No, I'm not interested" },
 ];
 
 const OPPORTUNITY_OPTIONS = [
-    { value: 'volunteer_ohsa', label: 'Volunteer/Internship at OHSA' },
-    { value: 'volunteer_bornfyn', label: 'Volunteer/Internship at Bornfyn' },
+    {
+        value: 'volunteer_ohsa',
+        label: 'Volunteer/Internship at OHSA (AI assisted tool for the interpretation of chest X-Ray)',
+    },
+    {
+        value: 'volunteer_bornfyn',
+        label: 'Volunteer/Internship at Bornfyn (Mobile app for pregnant women antenatal care & family planning)',
+    },
     { value: 'volunteer_exer', label: 'Volunteer/Internship at EXER' },
-    { value: 'product_strategy_innovators', label: 'EXER Product strategy for Innovators' },
+    {
+        value: 'product_strategy_innovators',
+        label: 'EXER Product strategy for Innovators (develop your digital health product concept/idea with EXER)',
+    },
     { value: 'other', label: 'Other (specify below)' },
 ];
 
 const FOUNDER_OPTIONS = [
-    { value: 'yes_love_to_partner', label: 'Yes, I would love to partner with EXER' },
-    { value: 'yes_no_partner', label: "Yes, but I'm not interested in the partnership" },
-    { value: 'no_not_founder', label: 'No, I am not a founder of a digital health product' },
+    {
+        value: 'yes_love_to_partner',
+        label: 'Yes, I would love to partner with EXER',
+    },
+    {
+        value: 'yes_no_partner',
+        label: "Yes, but I'm not interested in the partnership",
+    },
+    {
+        value: 'no_not_founder',
+        label: 'No, I am not a founder of a digital health product',
+    },
     { value: 'already_partner', label: 'I am already a partner of EXER' },
 ];
 
@@ -225,39 +252,51 @@ const validateStep = (
 
         case 2:
             if (!isFilled(data.background)) {
-                stepErrors.background = 'Please tell us what best describes you.';
+                stepErrors.background =
+                    'Please tell us what best describes you.';
             }
 
             if (!isFilled(data.field_of_study)) {
-                stepErrors.field_of_study = 'Please enter your field or area of study.';
+                stepErrors.field_of_study =
+                    'Please enter your field or area of study.';
             }
             break;
 
         case 3:
             if (!isFilled(data.understanding_before)) {
-                stepErrors.understanding_before = 'Please select your level of understanding before the workshop.';
+                stepErrors.understanding_before =
+                    'Please select your level of understanding before the workshop.';
             }
 
             if (!isFilled(data.understanding_after)) {
-                stepErrors.understanding_after = 'Please select your level of understanding after the workshop.';
+                stepErrors.understanding_after =
+                    'Please select your level of understanding after the workshop.';
             }
 
             if (data.foundational_principle_learned.trim().length < 10) {
-                stepErrors.foundational_principle_learned = 'Please share a foundational principle you learned (at least 10 characters).';
+                stepErrors.foundational_principle_learned =
+                    'Please share a foundational principle you learned (at least 10 characters).';
             }
 
             if (!isFilled(data.career_development_interest)) {
-                stepErrors.career_development_interest = 'Please select your interest in digital health career development.';
+                stepErrors.career_development_interest =
+                    'Please select your interest in digital health career development.';
             }
 
             if (!isFilled(data.opportunity_to_seize)) {
-                stepErrors.opportunity_to_seize = 'Please select an opportunity you are willing to seize.';
-            } else if (data.opportunity_to_seize === 'other' && !isFilled(data.opportunity_to_seize_other)) {
-                stepErrors.opportunity_to_seize_other = 'Please specify the other opportunity.';
+                stepErrors.opportunity_to_seize =
+                    'Please select an opportunity you are willing to seize.';
+            } else if (
+                data.opportunity_to_seize === 'other' &&
+                !isFilled(data.opportunity_to_seize_other)
+            ) {
+                stepErrors.opportunity_to_seize_other =
+                    'Please specify the other opportunity.';
             }
 
             if (!isFilled(data.founder_showcase)) {
-                stepErrors.founder_showcase = 'Please select an option for this question.';
+                stepErrors.founder_showcase =
+                    'Please select an option for this question.';
             }
             break;
     }
@@ -412,7 +451,10 @@ const Feedback = () => {
     const stepTitles = [
         { title: 'About You', desc: 'Basic contact information' },
         { title: 'Your Background', desc: 'Who you are & area of study' },
-        { title: 'End Of Workshop Evaluation', desc: 'Your experience & takeaways' },
+        {
+            title: 'End Of Workshop Evaluation',
+            desc: 'Your experience & takeaways',
+        },
     ];
 
     const renderRadioGroup = (
@@ -499,7 +541,10 @@ const Feedback = () => {
                                     {workshop?.title
                                         ? `Thank you for being part of ${workshop.title}. `
                                         : 'Thank you for attending our workshop. '}
-                                    We value your feedback to understand your learning journey, measure the workshop impact, and connect you with ongoing opportunities.
+                                    We value your feedback to understand your
+                                    learning journey, measure the workshop
+                                    impact, and connect you with ongoing
+                                    opportunities.
                                 </p>
 
                                 {/* Step tracker for desktop */}
@@ -563,7 +608,9 @@ const Feedback = () => {
                                         <span>
                                             Step {step} of {totalSteps}
                                         </span>
-                                        <span>{stepTitles[step - 1].title}</span>
+                                        <span>
+                                            {stepTitles[step - 1].title}
+                                        </span>
                                     </div>
                                     <div className="mt-2 h-1.5 w-full rounded-full bg-muted">
                                         <div
@@ -664,7 +711,8 @@ const Feedback = () => {
                                                                 key={c.code}
                                                                 value={c.code}
                                                             >
-                                                                {c.name} ({c.dial})
+                                                                {c.name} (
+                                                                {c.dial})
                                                             </option>
                                                         ))}
                                                     </select>
@@ -680,7 +728,9 @@ const Feedback = () => {
                                                 >
                                                     WhatsApp / Phone Number *
                                                 </label>
-                                                <div className={fieldShellClass}>
+                                                <div
+                                                    className={fieldShellClass}
+                                                >
                                                     <span className="inline-flex shrink-0 items-center gap-1.5 border-r border-border bg-card/60 px-3 py-3 text-xs font-semibold text-foreground">
                                                         {selectedCountry ? (
                                                             <>
@@ -692,7 +742,9 @@ const Feedback = () => {
                                                                     className="h-3.5 w-5 rounded-xs object-cover"
                                                                 />
                                                                 <span>
-                                                                    {selectedCountry.dial}
+                                                                    {
+                                                                        selectedCountry.dial
+                                                                    }
                                                                 </span>
                                                             </>
                                                         ) : (
@@ -711,7 +763,9 @@ const Feedback = () => {
                                                             )
                                                         }
                                                         placeholder="6XXXXXXXX"
-                                                        className={joinedInputClass}
+                                                        className={
+                                                            joinedInputClass
+                                                        }
                                                     />
                                                 </div>
                                                 {renderFieldError('phone')}
@@ -769,8 +823,12 @@ const Feedback = () => {
                                                         {GENDER_OPTIONS.map(
                                                             (opt) => (
                                                                 <option
-                                                                    key={opt.value}
-                                                                    value={opt.value}
+                                                                    key={
+                                                                        opt.value
+                                                                    }
+                                                                    value={
+                                                                        opt.value
+                                                                    }
                                                                 >
                                                                     {opt.label}
                                                                 </option>
@@ -807,8 +865,12 @@ const Feedback = () => {
                                                         {LANGUAGE_OPTIONS.map(
                                                             (opt) => (
                                                                 <option
-                                                                    key={opt.value}
-                                                                    value={opt.value}
+                                                                    key={
+                                                                        opt.value
+                                                                    }
+                                                                    value={
+                                                                        opt.value
+                                                                    }
                                                                 >
                                                                     {opt.label}
                                                                 </option>
@@ -832,7 +894,8 @@ const Feedback = () => {
                                                 What best describes you? *
                                             </label>
                                             <p className={helperClass}>
-                                                Select your current primary role or profession.
+                                                Select your current primary role
+                                                or profession.
                                             </p>
                                             {renderRadioGroup(
                                                 'background',
@@ -847,7 +910,8 @@ const Feedback = () => {
                                                 htmlFor="field_of_study"
                                                 className={labelClass}
                                             >
-                                                What is your current field, profession or area of study? *
+                                                What is your current field,
+                                                profession or area of study? *
                                             </label>
                                             <input
                                                 id="field_of_study"
@@ -873,25 +937,33 @@ const Feedback = () => {
                                         {/* 1. Understanding BEFORE */}
                                         <div>
                                             <label className={labelClass}>
-                                                1. What was your understanding of UX in digital health BEFORE the workshop? *
+                                                1. What was your understanding
+                                                of UX in digital health BEFORE
+                                                the workshop? *
                                             </label>
                                             {renderRadioGroup(
                                                 'understanding_before',
                                                 UNDERSTANDING_OPTIONS,
                                             )}
-                                            {renderFieldError('understanding_before')}
+                                            {renderFieldError(
+                                                'understanding_before',
+                                            )}
                                         </div>
 
                                         {/* 2. Understanding AFTER */}
                                         <div>
                                             <label className={labelClass}>
-                                                2. What is your understanding of UX in digital health AFTER the workshop? *
+                                                2. What is your understanding of
+                                                UX in digital health AFTER the
+                                                workshop? *
                                             </label>
                                             {renderRadioGroup(
                                                 'understanding_after',
                                                 UNDERSTANDING_OPTIONS,
                                             )}
-                                            {renderFieldError('understanding_after')}
+                                            {renderFieldError(
+                                                'understanding_after',
+                                            )}
                                         </div>
 
                                         {/* 3. Foundational Principle */}
@@ -900,12 +972,17 @@ const Feedback = () => {
                                                 htmlFor="foundational_principle_learned"
                                                 className={labelClass}
                                             >
-                                                3. What foundational principle did you learn from this workshop and can immediately apply in your daily activities? *
+                                                3. What foundational principle
+                                                did you learn from this workshop
+                                                and can immediately apply in
+                                                your daily activities? *
                                             </label>
                                             <textarea
                                                 id="foundational_principle_learned"
                                                 rows={4}
-                                                value={data.foundational_principle_learned}
+                                                value={
+                                                    data.foundational_principle_learned
+                                                }
                                                 onChange={(e) =>
                                                     setData(
                                                         'foundational_principle_learned',
@@ -915,44 +992,58 @@ const Feedback = () => {
                                                 placeholder="Share the key takeaways, principles, or methods you found most applicable..."
                                                 className={inputClass}
                                             />
-                                            {renderFieldError('foundational_principle_learned')}
+                                            {renderFieldError(
+                                                'foundational_principle_learned',
+                                            )}
                                         </div>
 
                                         {/* 4. Career Development Interest */}
                                         <div>
                                             <label className={labelClass}>
-                                                4. Are you interested in developing your career in digital health? *
+                                                4. Are you interested in
+                                                developing your career in
+                                                digital health? *
                                             </label>
                                             {renderRadioGroup(
                                                 'career_development_interest',
                                                 CAREER_OPTIONS,
                                             )}
-                                            {renderFieldError('career_development_interest')}
+                                            {renderFieldError(
+                                                'career_development_interest',
+                                            )}
                                         </div>
 
                                         {/* 5. Opportunity to Seize */}
                                         <div>
                                             <label className={labelClass}>
-                                                5. Which opportunity offered to you during the workshop are you willing to seize? *
+                                                5. Which opportunity offered to
+                                                you during the workshop are you
+                                                willing to seize? *
                                             </label>
                                             {renderRadioGroup(
                                                 'opportunity_to_seize',
                                                 OPPORTUNITY_OPTIONS,
                                             )}
-                                            {renderFieldError('opportunity_to_seize')}
+                                            {renderFieldError(
+                                                'opportunity_to_seize',
+                                            )}
 
-                                            {data.opportunity_to_seize === 'other' && (
+                                            {data.opportunity_to_seize ===
+                                                'other' && (
                                                 <div className="mt-3">
                                                     <label
                                                         htmlFor="opportunity_to_seize_other"
                                                         className={labelClass}
                                                     >
-                                                        Please specify the opportunity *
+                                                        Please specify the
+                                                        opportunity *
                                                     </label>
                                                     <input
                                                         id="opportunity_to_seize_other"
                                                         type="text"
-                                                        value={data.opportunity_to_seize_other}
+                                                        value={
+                                                            data.opportunity_to_seize_other
+                                                        }
                                                         onChange={(e) =>
                                                             setData(
                                                                 'opportunity_to_seize_other',
@@ -962,7 +1053,9 @@ const Feedback = () => {
                                                         placeholder="Specify the opportunity you are interested in..."
                                                         className={inputClass}
                                                     />
-                                                    {renderFieldError('opportunity_to_seize_other')}
+                                                    {renderFieldError(
+                                                        'opportunity_to_seize_other',
+                                                    )}
                                                 </div>
                                             )}
                                         </div>
@@ -970,13 +1063,18 @@ const Feedback = () => {
                                         {/* 6. Founder Showcase */}
                                         <div>
                                             <label className={labelClass}>
-                                                6. Are you a founder of a digital health product you wish to showcase through EXER workshop? *
+                                                6. Are you a founder of a
+                                                digital health product you wish
+                                                to showcase through EXER
+                                                workshop? *
                                             </label>
                                             {renderRadioGroup(
                                                 'founder_showcase',
                                                 FOUNDER_OPTIONS,
                                             )}
-                                            {renderFieldError('founder_showcase')}
+                                            {renderFieldError(
+                                                'founder_showcase',
+                                            )}
                                         </div>
 
                                         {/* 7. Suggestions */}
@@ -985,7 +1083,9 @@ const Feedback = () => {
                                                 htmlFor="suggestions"
                                                 className={labelClass}
                                             >
-                                                7. What suggestion can you give the EXER team for the upcoming workshops? (Optional)
+                                                7. What suggestion can you give
+                                                the EXER team for the upcoming
+                                                workshops? (Optional)
                                             </label>
                                             <textarea
                                                 id="suggestions"
